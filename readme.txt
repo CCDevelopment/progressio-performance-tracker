@@ -4,7 +4,7 @@ Tags: ga4, google analytics, conversion tracking, event tracking, button clicks
 Requires at least: 5.9
 Tested up to: 6.8
 Requires PHP: 8.0
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,11 @@ Select "Generic (HTML form submit fallback)". It listens for the native form sub
 Add a row under **Lead Field Mapping** for that form. Keys match the field ID or label; join several with `|` (e.g. `First Name|Last Name`).
 
 == Changelog ==
+
+= 1.7.1 =
+**Quieter auto-update emails**
+* WordPress no longer emails the site admin after background plugin and theme auto-updates that all succeeded (`auto_plugin_update_send_email` and `auto_theme_update_send_email`). If any update in the batch failed, the email is sent as before, so the ones that need action still arrive. Core (WordPress itself) update emails are not touched.
+* On by default, including on existing sites. Switch it off under **Notifications** on the settings page or with `wp ppt set quiet_update_emails 0`.
 
 = 1.7.0 =
 **Spam filter**

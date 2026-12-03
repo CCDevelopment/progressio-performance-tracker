@@ -174,7 +174,7 @@ class PPT_CLI {
 
 		// Re-express as the form would post it: checkboxes omitted when off,
 		// and the API key only present when it is being changed.
-		foreach ( array( 'load_gtag', 'debug_mode', 'track_forms', 'track_scroll', 'track_outbound', 'track_phone', 'track_email', 'track_downloads', 'track_video', 'spam_filter' ) as $flag ) {
+		foreach ( array( 'load_gtag', 'debug_mode', 'track_forms', 'track_scroll', 'track_outbound', 'track_phone', 'track_email', 'track_downloads', 'track_video', 'spam_filter', 'quiet_update_emails' ) as $flag ) {
 			if ( '1' !== (string) $input[ $flag ] ) {
 				unset( $input[ $flag ] );
 			}

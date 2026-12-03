@@ -201,6 +201,10 @@ class PPT_Settings {
 		add_settings_field( 'spam_allow', __( 'Never block on this site', $td ), array( $this, 'field_rule_lines' ), $page, 'ppt_section_spam', array( 'key' => 'spam_allow', 'placeholder' => "seo services\nlocal seo", 'desc' => __( 'Entries from the global list to ignore here. Use this on a client that sells the services the global list treats as spam (for example an SEO or marketing agency).', $td ) ) );
 		add_settings_field( 'spam_rules', __( 'Rules in force', $td ), array( $this, 'field_spam_rules' ), $page, 'ppt_section_spam' );
 
+		// ── Notifications ────────────────────────────────────────────────────
+		add_settings_section( 'ppt_section_notify', __( 'Notifications', $td ), array( $this, 'section_notify_cb' ), $page );
+		add_settings_field( 'quiet_update_emails', __( 'Auto-update emails', $td ), array( $this, 'field_checkbox' ), $page, 'ppt_section_notify', array( 'key' => 'quiet_update_emails', 'label' => __( 'Don\'t email the site admin after plugin and theme auto-updates that succeeded', $td ), 'desc' => __( 'If any update in a batch fails, WordPress still sends its email. Core (WordPress itself) update emails are not affected.', $td ) ) );
+
 		// ── Field mapping ────────────────────────────────────────────────────
 		add_settings_section( 'ppt_section_map', __( 'Lead Field Mapping', $td ), array( $this, 'section_map_cb' ), $page );
 		add_settings_field( 'field_map', __( 'Mappings', $td ), array( $this, 'field_map' ), $page, 'ppt_section_map' );
@@ -234,6 +238,10 @@ class PPT_Settings {
 
 	public function section_spam_cb(): void {
 		echo '<p>' . esc_html__( 'Blocks the SEO, search-ad and AI-search pitches that reach contact forms. The global block list is maintained in the Progressio dashboard and refreshed twice a day; add or exempt entries for this site below.', 'progressio-performance-tracker' ) . '</p>';
+	}
+
+	public function section_notify_cb(): void {
+		echo '<p>' . esc_html__( 'Cut routine WordPress email from this site.', 'progressio-performance-tracker' ) . '</p>';
 	}
 
 	public function section_map_cb(): void {
@@ -515,7 +523,7 @@ class PPT_Settings {
 		}
 		$clean['measurement_id'] = $mid;
 
-		foreach ( array( 'load_gtag', 'debug_mode', 'track_forms', 'track_scroll', 'track_outbound', 'track_phone', 'track_email', 'track_downloads', 'track_video', 'spam_filter' ) as $flag ) {
+		foreach ( array( 'load_gtag', 'debug_mode', 'track_forms', 'track_scroll', 'track_outbound', 'track_phone', 'track_email', 'track_downloads', 'track_video', 'spam_filter', 'quiet_update_emails' ) as $flag ) {
 			$clean[ $flag ] = ! empty( $input[ $flag ] ) ? '1' : '0';
 		}
 
