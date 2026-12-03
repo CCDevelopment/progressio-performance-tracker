@@ -3,7 +3,7 @@
  * Plugin Name:       Progressio Performance Tracker
  * Plugin URI:        https://progressiodev.com
  * Description:       Tracks button clicks, form submissions, and traffic attribution data, sending custom events to GA4. Connects traffic source to conversion action for client reporting.
- * Version:           1.7.0
+ * Version:           1.7.1
  * Requires at least: 5.9
  * Requires PHP:      8.0
  * Author:            Progressio Development
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'PPT_VERSION', '1.7.0' );
+define( 'PPT_VERSION', '1.7.1' );
 define( 'PPT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PPT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'PPT_PLUGIN_FILE', __FILE__ );
@@ -39,6 +39,7 @@ require_once PPT_PLUGIN_DIR . 'includes/class-ppt-leads.php';
 require_once PPT_PLUGIN_DIR . 'includes/class-ppt-spam.php';
 require_once PPT_PLUGIN_DIR . 'includes/class-ppt-seo-meta.php';
 require_once PPT_PLUGIN_DIR . 'includes/class-ppt-tracker.php';
+require_once PPT_PLUGIN_DIR . 'includes/class-ppt-update-emails.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once PPT_PLUGIN_DIR . 'includes/class-ppt-cli.php';
@@ -70,6 +71,7 @@ function ppt_init(): void {
 	PPT_Spam::get_instance();
 	PPT_SEO_Meta::init();
 	PPT_Tracker::get_instance();
+	PPT_Update_Emails::init();
 }
 add_action( 'plugins_loaded', 'ppt_init' );
 
@@ -104,6 +106,8 @@ function ppt_default_options(): array {
 		'spam_filter'         => '0',
 		'spam_add'            => '',
 		'spam_allow'          => '',
+		// Suppress WordPress's email after successful plugin/theme auto-updates.
+		'quiet_update_emails' => '1',
 	);
 }
 

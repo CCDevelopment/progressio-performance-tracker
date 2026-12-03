@@ -433,5 +433,25 @@ $GLOBALS['meta'] = array( 'post' => array(
 PPT_SEO_Meta::register();
 ok( true === $GLOBALS['meta']['post']['rank_math_title']['show_in_rest'], 'non-REST registration is upgraded' );
 
+// ── Auto-update emails ──────────────────────────────────────────────────────
+$r = fn( $ok ) => (object) array( 'result' => $ok, 'name' => 'x' );
+ok( false === PPT_Update_Emails::filter( true, array( $r( true ), $r( true ) ) ), 'all-successful batch: email suppressed' );
+ok( true === PPT_Update_Emails::filter( true, array( $r( true ), $r( false ) ) ), 'batch with a failure: email kept' );
+ok( true === PPT_Update_Emails::filter( true, array( $r( true ), $r( null ) ) ), 'batch with a null result: email kept' );
+ok( true === PPT_Update_Emails::filter( true, array() ), 'empty batch: left alone' );
+ok( true === PPT_Update_Emails::filter( true, 'unexpected' ), 'unexpected shape: left alone' );
+ok( false === PPT_Update_Emails::filter( false, array( $r( false ) ) ), 'already disabled stays disabled' );
+$GLOBALS['filters'] = array();
+$GLOBALS['options']['ppt_settings'] = ppt_default_options();
+$rp = new ReflectionProperty( 'PPT_Settings', 'instance' ); $rp->setAccessible( true ); $rp->setValue( null, null );
+PPT_Update_Emails::init();
+ok( isset( $GLOBALS['filters']['auto_plugin_update_send_email'], $GLOBALS['filters']['auto_theme_update_send_email'] ), 'filters registered by default' );
+$GLOBALS['filters'] = array();
+$GLOBALS['options']['ppt_settings']['quiet_update_emails'] = '0';
+$rp->setValue( null, null );
+PPT_Update_Emails::init();
+ok( empty( $GLOBALS['filters']['auto_plugin_update_send_email'] ), 'switched off: no filters registered' );
+ok( '0' === PPT_Settings::get_instance()->sanitize_options( array() )['quiet_update_emails'], 'unchecked quiet_update_emails saves as 0' );
+
 echo "\n" . ( $fail ? "$fail FAILURE(S)" : 'ALL PASSED' ) . "\n";
 exit( $fail ? 1 : 0 );
